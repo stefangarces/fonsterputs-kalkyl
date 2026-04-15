@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fönsterputskalkyl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.9"/>
+          <rect x="15" y="2" width="11" height="11" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="2" y="15" width="11" height="11" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="15" y="15" width="11" height="11" rx="2" fill="currentColor" opacity="0.9"/>
+        </svg>
+        <span>Fönsterputskalkyl</span>
+      </div>
+      <p class="header-sub">Professionell prisberäkning med RUT & moms</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+
+      <!-- ── INPUTS ── -->
+      <section class="panel inputs-panel">
+        <h2>Uppdragsinställningar</h2>
+
+        <!-- Antal fönster -->
+        <div class="field">
+          <div class="field-header">
+            <label for="antal">Antal fönster</label>
+            <input type="number" id="antal-input" min="1" max="200" value="31" class="inline-number" />
+          </div>
+          <input type="range" id="antal" min="1" max="100" value="31" />
+          <div class="range-labels"><span>1</span><span>100</span></div>
+        </div>
+
+        <!-- Toggle: putsning -->
+        <div class="field">
+          <label>Typ av putsning</label>
+          <div class="toggle-group" id="putsning-toggle">
+            <button class="toggle-btn active" data-value="utsida">Utsida</button>
+            <button class="toggle-btn" data-value="badasidor">Ut- och insida</button>
+          </div>
+        </div>
+
+        <!-- Pris per ruta -->
+        <div class="field">
+          <div class="field-header">
+            <label for="pris-ruta">Pris per ruta <span class="label-note">(efter RUT)</span></label>
+            <span class="value-badge" id="pris-ruta-val">30 kr</span>
+          </div>
+          <input type="range" id="pris-ruta" min="15" max="75" value="30" />
+          <div class="range-labels">
+            <span id="pris-min-label">15 kr</span>
+            <span id="pris-suggested-label" class="suggested-label">Rekommenderat: 25–40 kr</span>
+            <span id="pris-max-label">75 kr</span>
+          </div>
+        </div>
+
+        <!-- Startavgift -->
+        <div class="field">
+          <div class="field-header">
+            <label for="startavgift">Startavgift / resa <span class="label-note">(ex. moms)</span></label>
+            <span class="value-badge" id="startavgift-val">20 kr</span>
+          </div>
+          <input type="range" id="startavgift" min="0" max="480" value="20" step="10" />
+          <div class="range-labels"><span>0 kr</span><span>480 kr</span></div>
+          <p class="field-note">Startavgift ingår ej i RUT-underlaget</p>
+        </div>
+
+        <!-- Material -->
+        <div class="field">
+          <div class="field-header">
+            <label for="material">Material / övrigt <span class="label-note">(ex. moms)</span></label>
+            <span class="value-badge" id="material-val">10 kr</span>
+          </div>
+          <input type="range" id="material" min="0" max="400" value="10" step="10" />
+          <div class="range-labels"><span>0 kr</span><span>400 kr</span></div>
+          <p class="field-note">Material ingår ej i RUT-underlaget</p>
+        </div>
+
+        <!-- Göteborgsläge -->
+        <div class="field">
+          <label>Storstadstillägg</label>
+          <div class="toggle-group" id="gbg-toggle">
+            <button class="toggle-btn active" data-value="none">Inget tillägg</button>
+            <button class="toggle-btn" data-value="low">+10% (Göteborg)</button>
+            <button class="toggle-btn" data-value="high">+20% (City)</button>
+          </div>
+          <p class="field-note">Storstäder tar generellt 10–20% mer än mindre orter</p>
+        </div>
+
+        <!-- Spröjstillägg -->
+        <div class="field">
+          <div class="field-header">
+            <label for="sprojs">Antal spröjsade fönster</label>
+            <span class="value-badge" id="sprojs-val">0 st</span>
+          </div>
+          <input type="range" id="sprojs" min="0" max="50" value="0" step="1" />
+          <div class="range-labels"><span>0 st</span><span>50 st</span></div>
+          <div class="field-header" style="margin-top: 10px;">
+            <label for="sprojs-tillagg">Spröjstillägg per ruta <span class="label-note">(ex. moms)</span></label>
+            <span class="value-badge" id="sprojs-tillagg-val">0 kr</span>
+          </div>
+          <input type="range" id="sprojs-tillagg" min="0" max="40" value="0" step="4" />
+          <div class="range-labels"><span>0 kr</span><span>40 kr</span></div>
+        </div>
+      </section>
+
+      <!-- ── RESULTS ── -->
+      <section class="panel results-panel">
+        <div class="section-header">
+          <h2>Prissammanfattning</h2>
+          <label class="switch-label" for="sub-toggle">
+            <span>Underkonsult</span>
+            <input type="checkbox" id="sub-toggle" />
+            <span class="switch"></span>
+          </label>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">Totalt ex. moms</span>
+            <span class="summary-value" id="res-total-ex">—</span>
+            <span class="summary-sub">före moms och RUT</span>
+          </div>
+          <div class="summary-card summary-card--yellow">
+            <span class="summary-label">Kunden betalar</span>
+            <span class="summary-value" id="res-moms">—</span>
+            <span class="summary-sub">efter RUT-avdrag</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Totalt inkl. moms</span>
+            <span class="summary-value" id="res-before-rut">—</span>
+            <span class="summary-sub">före RUT-avdrag</span>
+          </div>
+          <div class="summary-card summary-card--green">
+            <span class="summary-label">Din intäkt</span>
+            <span class="summary-value" id="res-after-rut">—</span>
+            <span class="summary-sub">ex. moms (totalt du drar in)</span>
+          </div>
+        </div>
+
+        <!-- Subcontractor cards -->
+        <div class="sub-section hidden" id="sub-cards">
+          <div class="field">
+            <div class="field-header">
+              <label for="sub-split">Underkonsultens andel</label>
+              <span class="value-badge" id="sub-split-val">70%</span>
+            </div>
+            <input type="range" id="sub-split" min="0" max="100" value="70" step="5" />
+            <div class="range-labels"><span>0%</span><span>100%</span></div>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card summary-card--blue">
+              <span class="summary-label" id="sub-me-label">Du får (30%)</span>
+              <span class="summary-value" id="res-sub-me">—</span>
+              <span class="summary-sub">av nettointäkt ex. moms</span>
+            </div>
+            <div class="summary-card summary-card--orange">
+              <span class="summary-label" id="sub-them-label">Underkonsult får (70%)</span>
+              <span class="summary-value" id="res-sub-them">—</span>
+              <span class="summary-sub">av nettointäkt ex. moms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-ruta rad -->
+        <div class="per-ruta-bar">
+          <div class="per-ruta-item">
+            <span class="pr-label">Pris/ruta före RUT</span>
+            <span class="pr-value" id="res-per-ruta-before">—</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="per-ruta-item">
+            <span class="pr-label">Pris/ruta efter RUT</span>
+            <span class="pr-value green" id="res-per-ruta-after">—</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="per-ruta-item">
+            <span class="pr-label">RUT sparar kunden</span>
+            <span class="pr-value green" id="res-rut-savings">—</span>
+          </div>
+        </div>
+
+        <!-- Fakturarspecifikation -->
+        <div class="breakdown">
+          <h3>Fakturaspecifikation</h3>
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th>Post</th>
+                <th>Ex. moms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span id="bd-arbete-label">Arbete – 31 rutor (utsida)</span>
+                </td>
+                <td id="bd-arbete-ex">—</td>
+              </tr>
+              <tr id="row-sprojs" class="hidden">
+                <td><span id="bd-sprojs-label">Spröjstillägg</span></td>
+                <td id="bd-sprojs-ex">—</td>
+              </tr>
+              <tr id="row-gbg" class="hidden">
+                <td>Storstadstillägg</td>
+                <td id="bd-gbg-ex">—</td>
+              </tr>
+              <tr id="row-start" class="hidden">
+                <td>Startavgift / resa</td>
+                <td id="bd-start-ex">—</td>
+              </tr>
+              <tr id="row-material" class="hidden">
+                <td>Material / övrigt</td>
+                <td id="bd-mat-ex">—</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="subtotal-row">
+                <td>Summa ex. moms</td>
+                <td id="bd-total-ex">—</td>
+              </tr>
+              <tr class="moms-row">
+                <td>Moms (25%)</td>
+                <td id="bd-total-moms">—</td>
+              </tr>
+              <tr class="total-row">
+                <td>Totalt inkl. moms</td>
+                <td id="bd-total-inkl">—</td>
+              </tr>
+              <tr class="rut-row">
+                <td>RUT-avdrag (50% av arbete inkl. moms)</td>
+                <td id="bd-rut">—</td>
+              </tr>
+              <tr class="customer-row">
+                <td><strong>Din intäkt (ex. moms)</strong></td>
+                <td id="bd-customer"><strong>—</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- RUT info -->
+        <div class="info-box">
+          <div class="info-icon">ℹ</div>
+          <div>
+            <strong>Om RUT-avdraget</strong>
+            <p>RUT-avdrag är 50% av arbetskostnaden (inkl. moms) och gäller för privatpersoner som betalar skatt i Sverige. Startavgift, resa och material ingår <em>inte</em> i RUT-underlaget. Maxbelopp: 75 000 kr/person/år. Kontrollera resterande avdrag på Skatteverkets hemsida.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Fönsterputskalkyl &middot; Priser ex. moms, moms tillkommer &middot; RUT-avdrag enligt Skatteverkets regler 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
